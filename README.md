@@ -77,6 +77,91 @@ async def main():
 "content": "Текст"
 }
 
+8. Получить все заметки
+@app.get("/notes")
+Этот маршрут возвращает все заметки из базы данных.
+
+SQL запрос:
+
+SELECT * FROM items
+Получение данных
+rows = cursor.fetchall()
+fetchall() получает все строки из таблицы.
+
+Пример результата:
+
+[(1, "title1", "text1"),
+ (2, "title2", "text2")]
+Преобразование в JSON
+notes = []
+
+for row in rows:
+    notes.append({
+        "id": row[0],
+        "title": row[1],
+        "content": row[2]
+    })
+Создаётся список словарей:
+
+[
+ {
+  "id":1,
+  "title":"hello",
+  "content":"text"
+ }
+]
+
+9. Получить одну заметку
+@app.get("/notes/{id}")
+Пример запроса:
+
+/notes/1
+SQL запрос:
+
+SELECT * FROM items WHERE id=?
+? — это безопасная подстановка значения.
+
+Если заметка найдена:
+
+return {
+"id": row[0],
+"title": row[1],
+"content": row[2]
+}
+Если нет:
+
+raise HTTPException(status_code=404)
+
+10. Создать заметку
+@app.post("/notes")
+SQL запрос:
+
+INSERT INTO items (title, content) VALUES (?, ?)
+Это добавляет новую строку в таблицу.
+
+
+11. Изменить заметку
+@app.put("/notes/{id}")
+SQL запрос:
+
+UPDATE items SET title=?, content=? WHERE id=?
+Он изменяет заметку по id.
+
+12. Удалить заметку
+@app.delete("/notes/{id}")
+SQL запрос:
+
+DELETE FROM items WHERE id=?
+Он удаляет заметку.
+
+
+Как работает весь проект
+запускается сервер
+
+создаётся база prosto.db
+создаётся таблица items
+сайт отправляет запросы
+FastAPI работает с SQLite
 
   
 
