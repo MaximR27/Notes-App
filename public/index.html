@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Notes App</title>
+
+<style>
+body {
+  background: #1e1e1e;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding-top: 100px;
+}
+
+.buttons button {
+  margin: 15px;
+  padding: 15px 30px;
+  font-size: 16px;
+  background: transparent;
+  border: 2px solid #00bcd4;
+  color: #00bcd4;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Fill */
+.fill:hover {
+  box-shadow: inset 0 0 0 100px #00bcd4;
+  color: #1e1e1e;
+}
+
+/* Pulse */
+.pulse:hover {
+  animation: pulse 0.6s ease;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,188,212, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(0,188,212, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,188,212, 0); }
+}
+
+/* Raise */
+.raise:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0,188,212,0.4);
+}
+
+/* Slide */
+.slide {
+  position: relative;
+  overflow: hidden;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #00bcd4;
+  transition: 0.4s;
+  z-index: -1;
+}
+
+.slide:hover::before {
+  left: 0;
+}
+
+.slide:hover {
+  color: #1e1e1e;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Notes App</h1>
+
+<div class="buttons">
+  <button class="fill" onclick="location.href='/find'">Найти заметку</button>
+  <button class="pulse" onclick="location.href='/add'">Добавить заметку</button>
+  <button class="raise" onclick="location.href='/result'">Посмотреть заметки</button>
+
+</div>
+
+</body>
+</html>

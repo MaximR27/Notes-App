@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Добавить заметку</title>
+<style>
+body { background: #1e1e1e; color: white; font-family: Arial; text-align: center; padding-top: 80px; }
+input, textarea { padding: 10px; width: 300px; margin: 10px 0; border-radius: 6px; border: 1px solid #00bcd4; background: #2a2a2a; color: white; }
+button { padding: 12px 25px; margin: 15px; border: 2px solid #00bcd4; background: transparent; color: #00bcd4; cursor: pointer; transition: 0.3s; border-radius: 6px; }
+button:hover { box-shadow: inset 0 0 0 100px #00bcd4; color: #1e1e1e; }
+</style>
+</head>
+<body>
+
+<h1>Добавить заметку</h1>
+
+<input type="text" id="title" placeholder="Название"><br>
+<textarea id="content" placeholder="Описание"></textarea><br>
+<button onclick="addNote()">Добавить</button>
+<br>
+<button onclick="location.href='/'">На главную</button>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+async function addNote() {
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+    if (!title || !content) { alert("Заполните все поля"); return; }
+
+    await fetch(`${API}/notes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, content })
+    });
+
+    alert("Заметка добавлена!");
+    location.href = "/result";
+}
+</script>
+
+</body>
+</html>
